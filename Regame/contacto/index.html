@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Regame</title>
+    <meta name="description" content="Contacta con el equipo de Regame. Plataforma solidaria gamer de alquiler y compra de videojuegos.">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="contacto.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="../index.html" class="logo">REGAME</a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../videojuegos/index.html">Videojuegos</a></li>
+            <li><a href="../canje/index.html">Canje de Puntos</a></li>
+            <li><a href="../torneos/index.html">Torneos</a></li>
+            <li><a href="index.html" class="active">Contacto</a></li>
+        </ul>
+        <div class="user-points">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span class="points-display">0</span> pts
+        </div>
+    </nav>
+
+    <section class="section-padding container" style="padding-top:150px;">
+        <span class="pixel-tag">📬 SOPORTE</span>
+        <h2 class="section-title">Contácta<span>nos</span></h2>
+        <p class="section-subtitle">¿Tienes alguna pregunta? Estamos aquí para ayudarte.</p>
+
+        <div class="contact-container">
+            <!-- Info -->
+            <div class="contact-info">
+                <h3>La Iniciativa Solidaria</h3>
+                <p>Regame nació con el propósito de unir a la comunidad gamer para ayudar a los más necesitados. Todo el dinero recaudado a través del alquiler y venta se destina a fundaciones benéficas.</p>
+
+                <div class="contact-details">
+                    <div class="contact-detail-item">
+                        <div class="contact-detail-icon">📧</div>
+                        <div class="contact-detail-text">
+                            <strong>Email</strong>
+                            <span>hola@regame.org</span>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="contact-detail-icon">📞</div>
+                        <div class="contact-detail-text">
+                            <strong>Teléfono</strong>
+                            <span>+34 900 123 456</span>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="contact-detail-icon">⏰</div>
+                        <div class="contact-detail-text">
+                            <strong>Horario</strong>
+                            <span>Lunes – Viernes, 10h – 18h</span>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="contact-detail-icon">❤️</div>
+                        <div class="contact-detail-text">
+                            <strong>Causa</strong>
+                            <span>100% beneficios a ONG's</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulario -->
+            <form class="contact-form" id="contact-form">
+                <h3>✉️ ENVÍANOS UN MENSAJE</h3>
+                <div class="form-group">
+                    <label for="contact-name">Tu Nombre</label>
+                    <input type="text" id="contact-name" placeholder="Nombre completo" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-email">Tu Correo</label>
+                    <input type="email" id="contact-email" placeholder="correo@ejemplo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-msg">Mensaje</label>
+                    <textarea id="contact-msg" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">▶ Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <span id="toast-message">¡Mensaje enviado! Gracias por contactarnos.</span>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const toast = document.getElementById('toast');
+            toast.classList.remove('hidden');
+            void toast.offsetWidth;
+            toast.classList.add('show');
+            this.reset();
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.classList.add('hidden'), 400);
+            }, 3500);
+        });
+    </script>
+</body>
+</html>

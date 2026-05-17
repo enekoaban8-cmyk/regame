@@ -1,0 +1,251 @@
+/* hero.css — Retro Pixel Hero */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-dark);
+}
+
+/* Fondo animado: scanlines + stars */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(rgba(153,0,255,0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(153,0,255,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 0;
+    animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+    from { background-position: 0 0; }
+    to   { background-position: 40px 40px; }
+}
+
+/* Gradiente de fondo radial */
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background:
+        radial-gradient(ellipse 80% 60% at 20% 50%, rgba(153,0,255,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 50%, rgba(255,45,120,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 50% 0%, rgba(0,229,255,0.08) 0%, transparent 50%),
+        linear-gradient(to bottom, rgba(7,4,15,0.3) 0%, rgba(7,4,15,0.95) 100%);
+    z-index: 1;
+}
+
+/* Estrellas/partículas decorativas */
+.hero-stars {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.hero-stars::before,
+.hero-stars::after {
+    content: '★ ✦ ★ ✦ ★ ✦ ★ ✦ ★ ✦ ★ ✦ ★ ✦ ★';
+    position: absolute;
+    color: rgba(255,230,0,0.4);
+    font-size: 0.7rem;
+    letter-spacing: 4rem;
+    white-space: nowrap;
+    animation: starScroll 15s linear infinite;
+}
+
+.hero-stars::before { top: 15%; left: -100%; }
+.hero-stars::after  { top: 75%; left: -50%; animation-delay: -7s; animation-duration: 20s; color: rgba(0,255,136,0.3); }
+
+@keyframes starScroll {
+    to { left: 110%; }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 100px;
+    padding-bottom: 120px;
+    max-width: 860px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* TAG pequeño encima del título */
+.hero-tag {
+    display: inline-block;
+    font-family: var(--font-pixel);
+    font-size: 0.6rem;
+    color: var(--accent-green);
+    background: rgba(0,255,136,0.08);
+    border: 1px solid rgba(0,255,136,0.35);
+    padding: 0.5rem 1.2rem;
+    border-radius: 3px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.hero-title {
+    font-family: var(--font-vt);
+    font-size: 6.5rem;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.1s;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.hero-title span {
+    color: var(--accent-pink);
+    text-shadow: 0 0 30px rgba(255, 45, 120, 0.5), 0 0 60px rgba(255, 45, 120, 0.2);
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.25s;
+    opacity: 0;
+    transform: translateY(30px);
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    margin-bottom: 4rem;
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.4s;
+    opacity: 0;
+    transform: translateY(30px);
+    flex-wrap: wrap;
+}
+
+/* ─── Stats ──────────────────────────────────────────── */
+.stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.6s;
+    opacity: 0;
+    transform: translateY(30px);
+    flex-wrap: wrap;
+}
+
+.stat-box {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(153, 0, 255, 0.3);
+    padding: 1.8rem 2.2rem;
+    border-radius: 0;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    min-width: 140px;
+}
+
+/* Pixel corner decoration */
+.stat-box::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: -2px;
+    width: 10px; height: 10px;
+    border-top: 2px solid var(--accent-green);
+    border-left: 2px solid var(--accent-green);
+}
+.stat-box::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; right: -2px;
+    width: 10px; height: 10px;
+    border-bottom: 2px solid var(--accent-pink);
+    border-right: 2px solid var(--accent-pink);
+}
+
+.stat-box:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 45, 120, 0.5);
+    box-shadow: 0 12px 35px rgba(255, 45, 120, 0.2), 0 0 20px rgba(255, 45, 120, 0.1);
+}
+
+.stat-number {
+    font-family: var(--font-pixel);
+    font-size: 1.6rem;
+    color: var(--accent-green);
+    text-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+    margin-bottom: 0.7rem;
+    display: block;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* ─── Scroll indicator ───────────────────────────────── */
+.hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-family: var(--font-pixel);
+    font-size: 0.45rem;
+    letter-spacing: 2px;
+    animation: bounce 2s infinite;
+}
+
+.hero-scroll::after {
+    content: '▼';
+    color: var(--accent-green);
+    font-size: 1rem;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(-8px); }
+}
+
+/* ─── Animaciones ────────────────────────────────────── */
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ─── Responsive ─────────────────────────────────────── */
+@media (max-width: 768px) {
+    .hero-title { font-size: 3rem; letter-spacing: -1px; }
+    .stats-container { gap: 1rem; }
+    .stat-box { min-width: 110px; padding: 1.2rem 1.5rem; }
+    .stat-number { font-size: 1.1rem; }
+    .hero-scroll { display: none; }
+}
+
+@media (max-width: 480px) {
+    .hero-title { font-size: 2.2rem; }
+}

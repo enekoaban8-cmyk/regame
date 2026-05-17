@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canje de Puntos - Regame</title>
+    <meta name="description" content="Canjea tus puntos Regame por consolas, juegos y tarjetas regalo. Recompensas reales por jugar.">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="canje.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="../index.html" class="logo">REGAME</a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../videojuegos/index.html">Videojuegos</a></li>
+            <li><a href="index.html" class="active">Canje de Puntos</a></li>
+            <li><a href="../torneos/index.html">Torneos</a></li>
+            <li><a href="../contacto/index.html">Contacto</a></li>
+        </ul>
+        <div class="user-points">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span class="points-display">0</span> pts
+        </div>
+    </nav>
+
+    <div class="section-padding container">
+        <span class="pixel-tag">⭐ TIENDA DE RECOMPENSAS</span>
+        <h2 class="section-title">Canje de <span>Recompensas</span></h2>
+        <p class="section-subtitle">Tus puntos tienen valor real · Consolas · Juegos · Tarjetas Regalo</p>
+
+        <!-- Sección de Suscripción -->
+        <div class="sub-panel" id="subscription-panel">
+            <div class="sub-info">
+                <span class="sub-badge">⚡ CLUB SOLIDARIO PREMIUM</span>
+                <h3 class="sub-title">CLUB REGAME PASS</h3>
+                <p class="sub-desc">
+                    La suscripción definitiva que ayuda al planeta y te llena de recompensas. 
+                    Un <strong style="color:var(--accent-green)">10% va directo a causas benéficas</strong>.
+                </p>
+                <div class="sub-benefits">
+                    <div class="benefit-item">✨ <strong>Para ti:</strong> Puntos masivos mensuales, alquileres gratis y descuentos en tienda.</div>
+                    <div class="benefit-item">🤝 <strong>Para la causa:</strong> Apoyo constante y predecible a ONGs de gaming solidario.</div>
+                </div>
+                <div class="sub-action-box">
+                    <div class="sub-price">9.99€<span>/mes</span></div>
+                    <div id="sub-controls">
+                        <!-- Inyectado por JS -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sub-streak-container">
+                <h4 class="streak-title">📈 Tu Progreso de Recompensas Acumuladas</h4>
+                <div class="streak-steps">
+                    <div class="streak-step" id="step-1">
+                        <div class="step-badge">Mes 1</div>
+                        <div class="step-reward">+500 pts</div>
+                        <div class="step-extra">🕹️ 1 Alquiler</div>
+                    </div>
+                    <div class="streak-step" id="step-2">
+                        <div class="step-badge">Mes 2</div>
+                        <div class="step-reward">+800 pts</div>
+                        <div class="step-extra">🏆 1 Torneo</div>
+                    </div>
+                    <div class="streak-step" id="step-3">
+                        <div class="step-badge">Mes 3</div>
+                        <div class="step-reward">+1200 pts</div>
+                        <div class="step-extra">🏷️ 5% Dto</div>
+                    </div>
+                    <div class="streak-step" id="step-4">
+                        <div class="step-badge">Mes 4+</div>
+                        <div class="step-reward">+2000 pts</div>
+                        <div class="step-extra">👑 10% Dto + 🌟</div>
+                    </div>
+                </div>
+                <div class="streak-helper">
+                    💡 ¡Mantén tu racha activa! Si cancelas la suscripción, tu racha se reiniciará al Mes 1.
+                </div>
+            </div>
+        </div>
+
+        <div class="rewards-grid" id="rewards-container">
+            <!-- Recompensas generadas por JS -->
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <span id="toast-message"></span>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="canje.js"></script>
+</body>
+</html>
