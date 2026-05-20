@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videojuegos - Regame</title>
+    <meta name="description" content="Catálogo de videojuegos para alquilar o comprar en Regame. Gana puntos con cada operación.">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="videojuegos.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="../index.html" class="logo">REGAME</a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="index.html" class="active">Videojuegos</a></li>
+            <li><a href="../canje/index.html">Canje de Puntos</a></li>
+            <li><a href="../torneos/index.html">Torneos</a></li>
+            <li><a href="../contacto/index.html">Contacto</a></li>
+        </ul>
+        <div class="user-points">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span class="points-display">0</span> pts
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header container">
+        <span class="pixel-tag">🎮 CATÁLOGO</span>
+        <h2 class="section-title">Alquiler y <span>Compra</span></h2>
+        <p class="section-subtitle">Elige tu próximo juego · ¡Multiplica tus puntos! Gana <strong style="color:var(--accent-pink)">x100 pts</strong> del valor en compra y <strong style="color:var(--accent-green)">x25 pts</strong> del valor por mes de alquiler</p>
+    </div>
+
+    <div class="container">
+        <div class="games-grid" id="games-container">
+            <!-- Juegos generados por JS -->
+        </div>
+    </div>
+
+    <!-- Modal de Checkout -->
+    <div id="checkout-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>💳 Comprar Juego</h3>
+            <p>Estás comprando <strong id="checkout-game-name"></strong> por <strong id="checkout-game-price"></strong>€</p>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <input type="text" placeholder="Nombre en la Tarjeta" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" placeholder="Número de Tarjeta (16 dígitos)" required maxlength="16">
+                </div>
+                <div style="display:flex;gap:1rem;">
+                    <div class="form-group" style="flex:1"><input type="text" placeholder="MM/YY" required maxlength="5"></div>
+                    <div class="form-group" style="flex:1"><input type="text" placeholder="CVC" required maxlength="3"></div>
+                </div>
+                <div style="display:flex;gap:1rem;margin-top:1.5rem;">
+                    <button type="button" class="btn btn-outline" style="flex:1" onclick="closeModal('checkout-modal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" style="flex:1">▶ Pagar Ahora</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Alquiler -->
+    <div id="rent-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>📦 Solicitar Alquiler</h3>
+            <p>Estás solicitando alquilar: <strong id="rent-game-name"></strong></p>
+            <form id="rent-form">
+                <div class="form-group">
+                    <input type="text" placeholder="Nombre Completo" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Correo Electrónico" required>
+                </div>
+                <div class="form-group">
+                    <label style="color:var(--text-secondary);display:block;margin-bottom:0.5rem;font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;">Fechas de Alquiler</label>
+                    <div style="display:flex;gap:1rem;">
+                        <input type="date" id="rent-start-date" required style="flex:1">
+                        <input type="date" id="rent-end-date" required style="flex:1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <input type="text" placeholder="Dirección de entrega" required>
+                </div>
+                <!-- Resumen de Alquiler Dinámico -->
+                <div id="rent-summary" class="rent-summary" style="margin: 1.2rem 0; padding: 1rem; background: rgba(0,0,0,0.3); border: 1px dashed var(--accent-green); display: none;">
+                    <p style="margin: 0; font-size: 0.9rem; display: flex; justify-content: space-between;">
+                        <span>Duración:</span> <strong id="rent-duration" style="color:white">-</strong>
+                    </p>
+                    <p style="margin: 0.5rem 0 0; font-size: 0.9rem; display: flex; justify-content: space-between;">
+                        <span>Precio Total:</span> <strong id="rent-total-price" style="color:var(--accent-green)">-</strong>
+                    </p>
+                    <p style="margin: 0.5rem 0 0; font-size: 0.9rem; display: flex; justify-content: space-between;">
+                        <span>Puntos a ganar:</span> <strong id="rent-total-points" style="color:var(--accent-cyan)">-</strong>
+                    </p>
+                </div>
+                <div style="display:flex;gap:1rem;margin-top:1.5rem;">
+                    <button type="button" class="btn btn-outline" style="flex:1" onclick="closeModal('rent-modal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" style="flex:1">▶ Solicitar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <span id="toast-message"></span>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="videojuegos.js"></script>
+</body>
+</html>

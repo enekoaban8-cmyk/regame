@@ -1,0 +1,511 @@
+/* canje.css — Retro Pixel Style */
+.rewards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.8rem;
+    margin-top: 2rem;
+    padding-bottom: 60px;
+}
+
+.reward-card {
+    background: var(--bg-card);
+    border-radius: 0;
+    overflow: hidden;
+    border: 1px solid rgba(153, 0, 255, 0.15);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.reward-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 25px rgba(153, 0, 255, 0.2);
+    border-color: rgba(153, 0, 255, 0.4);
+}
+
+.img-wrap {
+    position: relative;
+    overflow: hidden;
+    height: 230px;
+    border-bottom: 2px solid rgba(0, 255, 136, 0.2);
+}
+
+.reward-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 0.3s ease, transform 0.4s ease;
+}
+
+.reward-card:hover .reward-img {
+    filter: brightness(1.1) saturate(1.2);
+    transform: scale(1.05);
+}
+
+.reward-cost {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(0, 255, 136, 0.85);
+    color: #060410;
+    padding: 0.3rem 0.8rem;
+    border-radius: 0;
+    font-family: var(--font-pixel);
+    font-size: 0.55rem;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(0, 255, 136, 0.4), 0 2px 0 rgba(0,0,0,0.3);
+    letter-spacing: 1px;
+    z-index: 10;
+}
+
+.reward-info {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.reward-title {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.btn-redeem {
+    width: 100%;
+    background: var(--accent-purple);
+    color: white;
+    border: none;
+    padding: 0.85rem;
+    border-radius: 0;
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 4px 4px 0 #550090, 6px 6px 20px rgba(153,0,255,0.3);
+}
+
+.btn-redeem:hover:not(:disabled) {
+    transform: translateY(-2px) translateX(-2px);
+    box-shadow: 6px 6px 0 #550090, 10px 10px 25px rgba(153,0,255,0.4);
+    background: #b200ff;
+}
+
+.btn-redeem:active:not(:disabled) {
+    transform: translateY(2px) translateX(2px);
+    box-shadow: 2px 2px 0 #550090;
+}
+
+.btn-redeem:disabled {
+    background: #1e1535;
+    color: #4a3d60;
+    cursor: not-allowed;
+    box-shadow: none;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Categoría badge en tarjeta */
+.reward-category {
+    display: inline-block;
+    font-family: var(--font-pixel);
+    font-size: 0.45rem;
+    color: var(--accent-pink);
+    background: rgba(255, 45, 120, 0.08);
+    border: 1px solid rgba(255, 45, 120, 0.2);
+    padding: 0.25rem 0.6rem;
+    border-radius: 0;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+}
+
+/* ─── Toast ──────────────────────────────────────────── */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    padding: 1.2rem 2rem;
+    border-radius: 0;
+    color: white;
+    font-family: var(--font-pixel);
+    font-size: 0.6rem;
+    line-height: 1.8;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.35s cubic-bezier(0.68,-0.55,0.265,1.55);
+    z-index: 2000;
+    max-width: 360px;
+    border: 1px solid transparent;
+}
+
+.toast.show { transform: translateY(0); opacity: 1; }
+
+.toast.success {
+    background: var(--bg-card);
+    border-color: var(--accent-green);
+    box-shadow: 0 0 25px rgba(0,255,136,0.2), 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.toast.error {
+    background: var(--bg-card);
+    border-color: var(--accent-pink);
+    box-shadow: 0 0 25px rgba(255,45,120,0.2), 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* ─── Club Subscription Panel ───────────────────────── */
+.sub-panel {
+    background: rgba(153, 0, 255, 0.03);
+    border: 2px solid rgba(153, 0, 255, 0.3);
+    padding: 2.2rem;
+    margin-bottom: 3.5rem;
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(153, 0, 255, 0.05);
+}
+
+.sub-info {
+    flex: 1.2;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sub-badge {
+    align-self: flex-start;
+    font-family: var(--font-pixel);
+    font-size: 0.5rem;
+    color: var(--accent-cyan);
+    background: rgba(0, 229, 255, 0.08);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    padding: 0.35rem 0.75rem;
+    letter-spacing: 2px;
+    margin-bottom: 1.2rem;
+}
+
+.sub-title {
+    font-family: var(--font-vt);
+    font-size: 2.6rem;
+    color: var(--text-primary);
+    margin-bottom: 0.8rem;
+    letter-spacing: 1px;
+    text-shadow: 0 0 15px rgba(153, 0, 255, 0.4);
+}
+
+.sub-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.sub-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 1.8rem;
+}
+
+.benefit-item {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    border-left: 2px solid var(--accent-pink);
+    padding-left: 0.8rem;
+}
+
+.sub-action-box {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    flex-wrap: wrap;
+}
+
+.sub-price {
+    font-family: var(--font-pixel);
+    font-size: 1.6rem;
+    color: var(--accent-green);
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+}
+
+.sub-price span {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    margin-left: 0.2rem;
+}
+
+.btn-sub {
+    font-family: var(--font-pixel);
+    font-size: 0.65rem;
+    color: #060410;
+    background: var(--accent-green);
+    border: none;
+    padding: 0.8rem 1.6rem;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 #009050;
+    transition: all 0.2s ease;
+}
+
+.btn-sub:hover {
+    transform: translateY(-2px) translateX(-2px);
+    box-shadow: 6px 6px 0 #009050;
+    background: #00ff95;
+}
+
+.btn-sub:active {
+    transform: translateY(2px) translateX(2px);
+    box-shadow: 2px 2px 0 #009050;
+}
+
+.btn-sub.active-sub {
+    background: #251d3a;
+    color: var(--text-secondary);
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: none;
+    cursor: default;
+}
+
+.btn-sub.active-sub:hover {
+    transform: none;
+    box-shadow: none;
+    background: #251d3a;
+}
+
+.btn-sub-cancel {
+    font-family: var(--font-pixel);
+    font-size: 0.5rem;
+    background: transparent;
+    border: 1px solid rgba(255, 45, 120, 0.3);
+    color: var(--accent-pink);
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+    margin-left: 1rem;
+    transition: all 0.2s ease;
+}
+
+.btn-sub-cancel:hover {
+    background: rgba(255, 45, 120, 0.1);
+    border-color: var(--accent-pink);
+}
+
+.sub-streak-container {
+    flex: 1;
+    min-width: 300px;
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(153, 0, 255, 0.15);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.streak-title {
+    font-family: var(--font-pixel);
+    font-size: 0.65rem;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.streak-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.streak-step {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1rem 0.8rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.streak-step.active {
+    background: rgba(0, 255, 136, 0.04);
+    border: 2px solid var(--accent-green);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.15);
+    transform: scale(1.03);
+}
+
+.streak-step.active::before {
+    content: '▶ TU PLAN';
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-pixel);
+    font-size: 0.45rem;
+    background: var(--accent-green);
+    color: #060410;
+    padding: 0.15rem 0.4rem;
+    white-space: nowrap;
+    letter-spacing: 1px;
+}
+
+.streak-step.completed {
+    border-color: rgba(0, 229, 255, 0.3);
+    background: rgba(0, 229, 255, 0.02);
+}
+
+.streak-step.completed::after {
+    content: '✔';
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    font-size: 0.7rem;
+    color: var(--accent-cyan);
+}
+
+.step-badge {
+    font-family: var(--font-pixel);
+    font-size: 0.5rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+}
+
+.streak-step.active .step-badge {
+    color: var(--accent-green);
+}
+
+.step-reward {
+    font-family: var(--font-pixel);
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.streak-step.active .step-reward {
+    color: white;
+    text-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+.step-extra {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.streak-helper {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.btn-simulate {
+    font-family: var(--font-pixel);
+    font-size: 0.5rem;
+    background: var(--accent-pink);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 #90003c;
+    transition: all 0.2s ease;
+    margin-top: 1rem;
+}
+
+.btn-simulate:hover {
+    transform: translateY(-1px) translateX(-1px);
+    box-shadow: 4px 4px 0 #90003c;
+    background: #ff478c;
+}
+
+.btn-simulate:active {
+    transform: translateY(1px) translateX(1px);
+    box-shadow: 1px 1px 0 #90003c;
+}
+
+/* ─── Responsive Club Subscription ──────────────────── */
+@media (max-width: 768px) {
+    .sub-panel {
+        padding: 1.5rem;
+        gap: 2rem;
+        flex-direction: column;
+        margin-bottom: 2rem;
+    }
+    .sub-info {
+        min-width: 100%;
+    }
+    .sub-title {
+        font-size: 2.2rem;
+        text-align: center;
+    }
+    .sub-desc {
+        text-align: center;
+    }
+    .sub-badge {
+        align-self: center;
+    }
+    .sub-benefits {
+        align-self: stretch;
+    }
+    .sub-action-box {
+        justify-content: center;
+        flex-direction: column;
+        gap: 1.2rem;
+        text-align: center;
+    }
+    .sub-price {
+        font-size: 1.5rem;
+    }
+    .btn-sub-cancel {
+        margin-left: 0;
+        margin-top: 0.5rem;
+    }
+    .sub-streak-container {
+        min-width: 100%;
+        padding: 1.2rem;
+    }
+    .streak-steps {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .sub-panel {
+        padding: 1.2rem 1rem;
+    }
+    .sub-title {
+        font-size: 1.8rem;
+    }
+    .streak-steps {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+    }
+    .streak-title {
+        text-align: center;
+        font-size: 0.55rem;
+        margin-bottom: 1.2rem;
+    }
+    .btn-sub {
+        width: 100%;
+        text-align: center;
+    }
+    .btn-simulate {
+        width: 100%;
+        text-align: center;
+        margin-top: 0.8rem;
+    }
+    .btn-sub-cancel {
+        width: 100%;
+        text-align: center;
+        margin-top: 0.8rem;
+    }
+    .sub-action-box {
+        width: 100%;
+    }
+    #sub-controls {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+}
